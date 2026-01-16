@@ -179,12 +179,18 @@ void ATDPlayerController::ToggleInventory()
 			InventoryWidgetPtr->RemoveFromParent();
 			bInventoryOpen = false;
 
-			// Возврат в режим игры
+			// 1. Сначала возвращаем режим игры
 			FInputModeGameOnly InputMode;
+			// Позволяет мыши не «залипать» при первом клике после UI
+			InputMode.SetConsumeCaptureMouseDown(false);
 			SetInputMode(InputMode);
 
-			// В TopDown мышь обычно нужна всегда
+			// 2. ЯВНО возвращаем фокус во вьюпорт
+			FSlateApplication::Get().SetAllUserFocusToGameViewport();
+
 			bShowMouseCursor = true;
+			// Сбрасываем курсор на стандартный, если в UI был Hand
+			CurrentMouseCursor = EMouseCursor::Default;
 		}
 	}
 }
