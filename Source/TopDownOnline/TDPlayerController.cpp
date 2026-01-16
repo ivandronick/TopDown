@@ -62,7 +62,7 @@ void ATDPlayerController::PlayerTick(float DeltaTime)
 	Super::PlayerTick(DeltaTime);
 
 	// ÓÁÈĞÀÅÌ âğàùåíèå ê ìûøêå
-	// UpdateRotationToMouse(); // ÇÀÊÎÌÌÅÍÒÈĞÎÂÀÍÎ
+	// UpdateRotationToMouse();
 
 	ATDCharacter* TDCharacter = Cast<ATDCharacter>(GetPawn());
 	if (!TDCharacter) return;
